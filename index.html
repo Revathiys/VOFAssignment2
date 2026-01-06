@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Interactive Resume Builder</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<h1>Interactive Resume Builder</h1>
+
+<div class="container">
+
+ 
+    <div class="form-section">
+        <h2>Enter Your Details</h2>
+
+        <form id="resumeForm">
+
+            <label>Name:</label>
+            <input type="text" id="name" oninput="updateResume()">
+
+            <label>Email:</label>
+            <input type="email" id="email" oninput="updateResume()">
+
+            <label>Phone:</label>
+            <input type="text" id="phone" oninput="updateResume()">
+
+            <label>Profile Summary:</label>
+            <textarea id="summary" oninput="updateResume()"></textarea>
+
+            <!-- Skills -->
+            <label>Skills:</label><br>
+            <input type="checkbox" value="HTML" onchange="updateSkills()"> HTML
+            <input type="checkbox" value="CSS" onchange="updateSkills()"> CSS
+            <input type="checkbox" value="JavaScript" onchange="updateSkills()"> JavaScript
+
+            <!-- Education -->
+            <h3>Education</h3>
+            <div id="educationFields"></div>
+            <button type="button" onclick="addEducation()">Add Education</button>
+
+            <!-- Experience -->
+            <h3>Experience</h3>
+            <div id="experienceFields"></div>
+            <button type="button" onclick="addExperience()">Add Experience</button>
+
+            <br><br>
+            <button type="button" onclick="clearForm()">Clear Form</button>
+        </form>
+    </div>
+
+    <!-- Resume Preview -->
+    <div class="resume-section">
+        <h2>Resume Preview</h2>
+
+        <p><strong>Name:</strong> <span id="rName"></span></p>
+        <p><strong>Email:</strong> <span id="rEmail"></span></p>
+        <p><strong>Phone:</strong> <span id="rPhone"></span></p>
+
+        <h3>Profile Summary</h3>
+        <p id="rSummary"></p>
+
+        <h3>Skills</h3>
+        <ul id="rSkills"></ul>
+
+        <h3>Education</h3>
+        <ul id="rEducation"></ul>
+
+        <h3>Experience</h3>
+        <ul id="rExperience"></ul>
+    </div>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
